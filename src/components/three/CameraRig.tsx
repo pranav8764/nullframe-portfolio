@@ -22,7 +22,7 @@ function easeInOut(value: number) {
 }
 
 export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
-  useFrame(({ camera }) => {
+  useFrame(({ camera, invalidate }) => {
     if (reducedMotion) {
       camera.position.lerp(nextPosition.set(1.35, 3.2, 10.5), 0.05);
       camera.lookAt(target.set(1.35, 1.1, 0));
@@ -96,6 +96,12 @@ export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
 
     camera.position.lerp(nextPosition, 0.048);
     camera.lookAt(target.lerp(finalTarget, 0.048));
+
+    // The canvas renders on demand, so keep asking for frames until the camera
+    // reaches its stop; otherwise it freezes part-way when scrolling stops.
+    if (camera.position.distanceTo(nextPosition) > 0.002 || target.distanceTo(finalTarget) > 0.002) {
+      invalidate();
+    }
   });
 
   return null;

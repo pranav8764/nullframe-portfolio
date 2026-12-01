@@ -53,8 +53,6 @@ export type Experience = {
   status: string;
   mode: string;
   pipeline: string[];
-  proofMetrics: string[];
-  logs: string[];
   details: string[];
 };
 
@@ -600,23 +598,10 @@ export const experiences: Experience[] = [
   duration: "August 2026 - Present",
   status: "active",
   mode: "multi-tenant LMS backend | NestJS, Prisma, PostgreSQL",
-  pipeline: ["NestJS API", "Better Auth guards", "5-role RBAC", "Prisma", "PostgreSQL RLS"],
-  proofMetrics: [
-    "tables 74 under RLS",
-    "endpoints 400+ guarded",
-    "jest-tests 3,000+",
-    "client-apps 4 (OpenAPI)"
-  ],
-  logs: [
-    "tenant.isolation: row-level security",
-    "access.default: deny",
-    "ci.rls_check: enforced",
-    "openapi.contracts: generated"
-  ],
+  pipeline: ["NestJS API", "Better Auth guards", "Role-based access", "Prisma", "PostgreSQL RLS"],
   details: [
-    "Isolated tenant data in a 74-table NestJS/Prisma LMS by forcing PostgreSQL Row-Level Security on every tenant table.",
-    "Enforced deny-by-default access on 400+ REST endpoints via Better Auth guards, DB-backed sessions, and 5-role RBAC.",
-    "Backed releases with 3,000+ Jest tests and a CI check failing any table without RLS; generated OpenAPI contracts for 4 client apps."
+    "CareerSchools runs many schools on one shared backend, so one school must never see another school's data. I enforced that in the database with PostgreSQL row-level security, so a query that misses its school gets nothing back instead of someone else's rows.",
+    "Every endpoint stays closed unless a role is allowed in. A CI check fails the build when a new table ships without those rules, and the API types are generated from the backend so the client apps stay in step with it."
   ]
 },
   {
@@ -626,23 +611,10 @@ export const experiences: Experience[] = [
   duration: "June 2026 - July 2026",
   status: "shipped",
   mode: "healthcare AI | Python, MLX, Transformers",
-  pipeline: ["SQaLe + OpenDental data", "Refusal samples", "125M SELECT-only model", "Sparse attention", "TurboQuant"],
-  proofMetrics: [
-    "refusal-accuracy 99.2%",
-    "latency ~1.5s end-to-end",
-    "vram ~45% lower",
-    "throughput ~30% higher"
-  ],
-  logs: [
-    "text2sql.model: 125M parameters",
-    "sql.policy: SELECT-only",
-    "unsafe.queries: rejected",
-    "inference: on-device"
-  ],
+  pipeline: ["SQaLe + OpenDental data", "Refusal samples", "SELECT-only model", "Sparse attention", "TurboQuant"],
   details: [
-    "Shipped a production Text-to-SQL assistant on a 125M-parameter SELECT-only model at ~1.5s end-to-end latency.",
-    "Rejected unsafe non-SELECT SQL with 99.2% accuracy by training on 512K+ SQaLe, 5K OpenDental, and 10K refusal samples.",
-    "Reduced on-device inference VRAM ~45% and raised throughput ~30% using sparse attention and TurboQuant quantization."
+    "The clinic wanted staff to ask questions about their dental records in plain English. I worked on a small model that turns a question into SQL and only ever reads, turning down anything that would change or delete data.",
+    "Most of the work went into the training data, including the requests it should refuse, and into making the model light enough to run on the machine itself."
   ]
 },
   {
@@ -660,34 +632,9 @@ export const experiences: Experience[] = [
     "AWS S3 Storage",
     "Groq Resume / ATS Enrichment"
   ],
-  proofMetrics: [
-    "listings/day ~350K",
-    "filter-latency ~8s -> ~500ms",
-    "resume-gen ~120s -> ~15s",
-    "records 500K+",
-    "Worker-pool scraping pipeline",
-    "Caffeine caching",
-    "REST APIs",
-    "PDFBox hyperlink extraction",
-    "S3 presigned uploads",
-    "PostgreSQL deduplication",
-    "SQS-driven enrichment queues"
-  ],
-  logs: [
-    "worker.pool: active",
-    "sqs.queue: processing",
-    "deduplication: stable",
-    "resume.pipeline: shipped",
-    "redundant.lookups: eliminated",
-    "architecture: holding"
-  ],
   details: [
-    "Sustained ~350K job listings/day with a 20-worker concurrent Go scraping pipeline (Workday ATS postings) using batched PostgreSQL writes, deduplication, S3, and SQS-driven enrichment queues.",
-    "Cut job-filter latency from ~8s to ~500ms across 500K+ records using PostgreSQL GIN indexes and application-level caching.",
-    "Accelerated ATS resume generation from ~120s to ~15s via a 2-call Groq LLM pipeline: extract job requirements, then score and tailor the resume for ATS compatibility.",
-    "Improved job-to-role matching accuracy across 500K+ records by adding staged role resolution with Caffeine caching and eliminating redundant database lookups.",
-    "Built REST APIs for profile management, presigned S3 uploads, and auto-apply preferences.",
-    "Added PDF hyperlink extraction using PDFBox with annotation and coordinate-based parsing."
+    "HireFT needed fresh job listings every day and quick search across all of them. I built the scraper in Go as a pool of workers writing to PostgreSQL in batches, with S3 and SQS passing work between the steps.",
+    "Search got much faster once the right indexes and a cache were in place. I also split résumé generation into two LLM calls, one to read the job and one to write, which cut the wait a lot."
   ]
 }
 ];

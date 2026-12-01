@@ -55,14 +55,15 @@ const lawns = [
   { position: [2.72, 0.063, -1.74] as [number, number, number], scale: [1.2, 1, 0.5] as [number, number, number] }
 ] as const;
 
+// Behind the campus as a backdrop; in front they hid the project buildings.
 const skylineBlocks = [
-  { color: "#101827", position: [-4.5, 0.42, 2.55] as [number, number, number], scale: [0.46, 0.84, 0.38] as [number, number, number] },
-  { color: "#0c1220", position: [-3.35, 0.58, 2.86] as [number, number, number], scale: [0.38, 1.16, 0.34] as [number, number, number] },
-  { color: "#142033", position: [-2.02, 0.48, 2.72] as [number, number, number], scale: [0.54, 0.96, 0.38] as [number, number, number] },
-  { color: "#101827", position: [0.05, 0.68, 3.0] as [number, number, number], scale: [0.44, 1.36, 0.36] as [number, number, number] },
-  { color: "#111a28", position: [1.42, 0.52, 2.72] as [number, number, number], scale: [0.58, 1.04, 0.4] as [number, number, number] },
-  { color: "#0d1723", position: [2.88, 0.62, 2.9] as [number, number, number], scale: [0.44, 1.24, 0.34] as [number, number, number] },
-  { color: "#142033", position: [4.2, 0.46, 2.58] as [number, number, number], scale: [0.52, 0.92, 0.38] as [number, number, number] }
+  { color: "#101827", position: [-4.5, 0.42, -2.85] as [number, number, number], scale: [0.46, 0.84, 0.38] as [number, number, number] },
+  { color: "#0c1220", position: [-3.35, 0.58, -3.16] as [number, number, number], scale: [0.38, 1.16, 0.34] as [number, number, number] },
+  { color: "#142033", position: [-2.02, 0.48, -3.02] as [number, number, number], scale: [0.54, 0.96, 0.38] as [number, number, number] },
+  { color: "#101827", position: [0.05, 0.68, -3.30] as [number, number, number], scale: [0.44, 1.36, 0.36] as [number, number, number] },
+  { color: "#111a28", position: [1.42, 0.52, -3.02] as [number, number, number], scale: [0.58, 1.04, 0.4] as [number, number, number] },
+  { color: "#0d1723", position: [2.88, 0.62, -3.20] as [number, number, number], scale: [0.44, 1.24, 0.34] as [number, number, number] },
+  { color: "#142033", position: [4.2, 0.46, -2.88] as [number, number, number], scale: [0.52, 0.92, 0.38] as [number, number, number] }
 ] as const;
 
 function Road({

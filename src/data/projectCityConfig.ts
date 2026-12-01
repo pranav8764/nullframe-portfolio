@@ -46,7 +46,7 @@ export const projectCityConfig = [
     width: 0.74,
     labelPosition: [0, 0.98, -0.68],
     label: "Visync",
-    status: "payload.reduction: 90%",
+    status: "realtime whiteboard",
     palette: {
       accent: "#22d3ee",
       secondary: "#0891b2",
@@ -69,7 +69,7 @@ export const projectCityConfig = [
     width: 0.78,
     labelPosition: [0.12, 1.2, -0.68],
     label: "SentinelAPI",
-    status: "attack.categories: 12",
+    status: "API security scanner",
     palette: {
       accent: "#facc15",
       secondary: "#f97316",
@@ -92,7 +92,7 @@ export const projectCityConfig = [
     width: 0.72,
     labelPosition: [0, 1.08, -0.72],
     label: "Job Match Analyzer",
-    status: "skills.weight: 40%",
+    status: "résumé and job matching",
     palette: {
       accent: "#a855f7",
       secondary: "#c084fc",
@@ -115,7 +115,7 @@ export const projectCityConfig = [
     width: 0.76,
     labelPosition: [0.12, 1.08, -0.68],
     label: "MindBloom",
-    status: "journals: tracked",
+    status: "wellness journal",
     palette: {
       accent: "#10b981",
       secondary: "#34d399",
@@ -138,7 +138,7 @@ export const projectCityConfig = [
     width: 0.73,
     labelPosition: [0, 1.02, -0.72],
     label: "DentalAssistant",
-    status: "stack: needs confirmation",
+    status: "dental clinic assistant",
     palette: {
       accent: "#e2e8f0",
       secondary: "#cbd5e1",
@@ -161,7 +161,7 @@ export const projectCityConfig = [
     width: 0.78,
     labelPosition: [0.1, 0.88, -0.72],
     label: "ParkIntel",
-    status: "frontend: Next.js",
+    status: "parking hotspot prediction",
     palette: {
       accent: "#ff7b00",
       secondary: "#ff9500",

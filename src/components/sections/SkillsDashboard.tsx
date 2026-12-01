@@ -43,7 +43,7 @@ function ContributionChart({ days, total }: Contributions) {
 export function SkillsDashboard({ contributions }: { contributions: Contributions | null }) {
   return (
     <SectionFrame
-      description="Skills are treated as powered modules with evidence attached, not a loose keyword wall."
+      description="What I work with, grouped the way my résumé lists it, and where I used it."
       eyebrow="core.modules"
       id="core"
       title="NullFrame Core system dashboard."
