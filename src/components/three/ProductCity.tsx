@@ -6,6 +6,7 @@ import { projectCityConfig } from "@/data/projectCityConfig";
 import { CityBuilding } from "@/components/three/CityBuilding";
 
 type ProductCityProps = {
+  coreProgress?: number;
   htmlPortal?: RefObject<HTMLElement | null>;
   minimal?: boolean;
   progress: number;
@@ -56,13 +57,13 @@ const lawns = [
 ] as const;
 
 const skylineBlocks = [
-  { color: "#101827", position: [-4.5, 0.42, 2.55] as [number, number, number], scale: [0.46, 0.84, 0.38] as [number, number, number] },
-  { color: "#0c1220", position: [-3.35, 0.58, 2.86] as [number, number, number], scale: [0.38, 1.16, 0.34] as [number, number, number] },
-  { color: "#142033", position: [-2.02, 0.48, 2.72] as [number, number, number], scale: [0.54, 0.96, 0.38] as [number, number, number] },
-  { color: "#101827", position: [0.05, 0.68, 3.0] as [number, number, number], scale: [0.44, 1.36, 0.36] as [number, number, number] },
-  { color: "#111a28", position: [1.42, 0.52, 2.72] as [number, number, number], scale: [0.58, 1.04, 0.4] as [number, number, number] },
-  { color: "#0d1723", position: [2.88, 0.62, 2.9] as [number, number, number], scale: [0.44, 1.24, 0.34] as [number, number, number] },
-  { color: "#142033", position: [4.2, 0.46, 2.58] as [number, number, number], scale: [0.52, 0.92, 0.38] as [number, number, number] }
+  { color: "#101827", position: [-4.5, 0.42, -2.55] as [number, number, number], scale: [0.46, 0.84, 0.38] as [number, number, number] },
+  { color: "#0c1220", position: [-3.35, 0.58, -2.86] as [number, number, number], scale: [0.38, 1.16, 0.34] as [number, number, number] },
+  { color: "#142033", position: [-2.02, 0.48, -2.72] as [number, number, number], scale: [0.54, 0.96, 0.38] as [number, number, number] },
+  { color: "#101827", position: [0.05, 0.68, -3.0] as [number, number, number], scale: [0.44, 1.36, 0.36] as [number, number, number] },
+  { color: "#111a28", position: [1.42, 0.52, -2.72] as [number, number, number], scale: [0.58, 1.04, 0.4] as [number, number, number] },
+  { color: "#0d1723", position: [2.88, 0.62, -2.9] as [number, number, number], scale: [0.44, 1.24, 0.34] as [number, number, number] },
+  { color: "#142033", position: [4.2, 0.46, -2.58] as [number, number, number], scale: [0.52, 0.92, 0.38] as [number, number, number] }
 ] as const;
 
 function Road({
@@ -289,16 +290,17 @@ function SkylineBlock({
 }
 
 export function ProductCity({
+  coreProgress = 0,
   htmlPortal,
   minimal = false,
   progress,
   onOpenProject
 }: ProductCityProps) {
   const reveal = Math.min(1, Math.max(0, (progress - 0.02) / 0.12));
-  const labelsVisible = progress > 0.10 && progress < 0.98;
+  const labelsVisible = progress > 0.10 && progress < 0.98 && coreProgress < 0.28;
 
   return (
-    <group position={[1.66, 0, 0]} visible={reveal > 0.02} scale={[1.66, 1.66, 1.66]}>
+    <group position={[1.66, 0, 0]} visible={reveal > 0.02 && coreProgress < 0.28} scale={[1.66, 1.66, 1.66]}>
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} scale={[9.8, 6.8, 1]}>
         <planeGeometry args={[1, 1, 28, 28]} />
         <meshStandardMaterial
@@ -385,7 +387,7 @@ export function ProductCity({
           projectId={project.id}
           status={config.status}
           width={config.width}
-          onOpen={() => onOpenProject?.(project)}
+          onOpen={() => onOpenProject?.(projectsById.get(config.journeyId) ?? project)}
         />
       ))}
     </group>

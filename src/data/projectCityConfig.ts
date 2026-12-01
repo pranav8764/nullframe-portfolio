@@ -7,7 +7,7 @@ export type ProjectCityBuildingKind =
   | "securityBastion"
   | "analysisTower"
   | "wellnessDome"
-  | "clinicalWing"
+  | "controlSpire"
   | "mobilityTerminal";
 
 export type ProjectCityPalette = {
@@ -44,7 +44,7 @@ export const projectCityConfig = [
     position: [-0.28, 0, -1.28],
     height: 1.52,
     width: 0.74,
-    labelPosition: [0, 0.98, -0.68],
+    labelPosition: [0, 0.68, 0],
     label: "Visync",
     status: "payload.reduction: 90%",
     palette: {
@@ -67,7 +67,7 @@ export const projectCityConfig = [
     position: [-1.82, 0, 1.0],
     height: 1.74,
     width: 0.78,
-    labelPosition: [0.12, 1.2, -0.68],
+    labelPosition: [0, 0.48, 0],
     label: "SentinelAPI",
     status: "attack.categories: 12",
     palette: {
@@ -90,7 +90,7 @@ export const projectCityConfig = [
     position: [-3.15, 0, -0.75],
     height: 1.62,
     width: 0.72,
-    labelPosition: [0, 1.08, -0.72],
+    labelPosition: [0, 0.88, 0],
     label: "Job Match Analyzer",
     status: "skills.weight: 40%",
     palette: {
@@ -113,7 +113,7 @@ export const projectCityConfig = [
     position: [1.15, 0, 1.02],
     height: 1.56,
     width: 0.76,
-    labelPosition: [0.12, 1.08, -0.68],
+    labelPosition: [0, 0.5, 0],
     label: "MindBloom",
     status: "journals: tracked",
     palette: {
@@ -130,26 +130,26 @@ export const projectCityConfig = [
     }
   },
   {
-    projectId: "dentalassistant",
-    journeyId: "dentalassistant",
-    buildingType: "clinicalWing",
+    projectId: "opspilot",
+    journeyId: "opspilot",
+    buildingType: "controlSpire",
     position: [2.45, 0, -1.02],
-    height: 1.46,
-    width: 0.73,
-    labelPosition: [0, 1.02, -0.72],
-    label: "DentalAssistant",
-    status: "stack: needs confirmation",
+    height: 1.86,
+    width: 0.7,
+    labelPosition: [0, 1.37, 0],
+    label: "OpsPilot",
+    status: "approval.gate: human-in-loop",
     palette: {
-      accent: "#e2e8f0",
-      secondary: "#cbd5e1",
-      facade: "#0f172a",
-      facadeDark: "#020617",
-      glass: "#94a3b8",
-      ground: "#090d16",
-      lawn: "#1e293b",
-      road: "#02040a",
-      roof: "#334155",
-      roofWarm: "#cbd5e1"
+      accent: "#818cf8",
+      secondary: "#6366f1",
+      facade: "#0d0a1f",
+      facadeDark: "#050310",
+      glass: "#a5b4fc",
+      ground: "#0c0a18",
+      lawn: "#1e1b4b",
+      road: "#040308",
+      roof: "#1e1b4b",
+      roofWarm: "#818cf8"
     }
   },
   {
@@ -159,7 +159,7 @@ export const projectCityConfig = [
     position: [3.35, 0, 0.78],
     height: 1.54,
     width: 0.78,
-    labelPosition: [0.1, 0.88, -0.72],
+    labelPosition: [0, 0.25, 0],
     label: "ParkIntel",
     status: "frontend: Next.js",
     palette: {

@@ -55,9 +55,9 @@ export function SceneCanvas({ htmlPortal, progress, staticMode, onOpenProject }:
       >
         <Suspense fallback={null}>
           <color args={["#030405"]} attach="background" />
-          <fog args={["#030405", 5, 20]} attach="fog" />
-          <ambientLight intensity={0.34} />
-          <hemisphereLight args={["#eaf6ff", "#050505", 0.42]} />
+          <fog args={["#030405", 14, 34]} attach="fog" />
+          <ambientLight intensity={0.65} />
+          <hemisphereLight args={["#eaf6ff", "#28333a", 0.85]} />
           <directionalLight
             castShadow={performance.shadows}
             color="#dbeafe"
@@ -105,6 +105,7 @@ export function SceneCanvas({ htmlPortal, progress, staticMode, onOpenProject }:
             reducedMotion={reducedMotion}
           />
           <ProductCity
+            coreProgress={progress.coreProgress}
             htmlPortal={htmlPortal}
             minimal={performance.minimalScene}
             progress={progress.cityProgress}

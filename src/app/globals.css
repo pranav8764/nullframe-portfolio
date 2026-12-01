@@ -31,7 +31,6 @@ body {
     radial-gradient(circle at 15% 35%, rgba(245, 158, 11, 0.04), transparent 22rem),
     linear-gradient(180deg, #121212 0%, #161616 42%, #121212 100%);
   color: var(--text);
-  font-family: Inter, Geist, ui-sans-serif, system-ui, sans-serif;
 }
 
 body::before {
@@ -150,5 +149,33 @@ a:focus-visible {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --background: #000000;
+    --surface: #111111;
+    --card: #1a1a1a;
+    --border: #555555;
+    --muted: #eeeeee;
+  }
+
+  .glass-noise::after {
+    display: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline-width: 3px;
+    outline-offset: 4px;
+  }
+}
+
+/* Keep the campus behind the touch-friendly project cards on small screens. */
+@media (max-width: 767px) {
+  .portfolio-scene {
+    z-index: 0 !important;
+    pointer-events: none !important;
   }
 }

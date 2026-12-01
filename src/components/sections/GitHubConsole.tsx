@@ -16,7 +16,7 @@ export function GitHubConsole() {
 
   return (
     <SectionFrame
-      description="Static repo feed built from verified repository names. No stars, commits, dates, or invented activity."
+      description="Explore the repositories behind my projects."
       eyebrow="github.console"
       id="github"
       title="Repository activity console."

@@ -1,8 +1,11 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import sharp from "sharp";
 
 async function dismissBoot(page: Page) {
-  await page.goto("/");
-  await page.getByRole("button", { name: /skip intro/i }).click();
+  await page.goto("/classic");
+  await expect(page.locator('div[aria-hidden="false"]').filter({
+    has: page.getByRole("button", { name: /skip intro/i })
+  })).toHaveCount(0);
   await expect(page.locator("canvas")).toBeVisible();
   await page.waitForTimeout(700);
 }
@@ -35,10 +38,21 @@ async function scrollToViewportProgress(page: Page, id: string, progress: number
 }
 
 async function attachViewportScreenshot(page: Page, testInfo: TestInfo, name: string) {
+  const screenshot = await page.screenshot({ fullPage: false, path: testInfo.outputPath(`${name}.png`) });
   await testInfo.attach(`${name}.png`, {
-    body: await page.screenshot({ fullPage: false }),
+    body: screenshot,
     contentType: "image/png"
   });
+}
+
+async function expectRenderedCanvas(page: Page, testInfo: TestInfo, name: string) {
+  const screenshot = await page.locator("canvas").screenshot({ path: testInfo.outputPath(`${name}-canvas.png`) });
+  const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let litPixels = 0;
+  for (let offset = 0; offset < data.length; offset += info.channels) {
+    if (Math.max(data[offset], data[offset + 1], data[offset + 2]) > 45) litPixels++;
+  }
+  expect(litPixels / (info.width * info.height), `${name} must contain rendered geometry`).toBeGreaterThan(0.01);
 }
 
 test("desktop cinematic city labels stay anchored and open journey modal", async ({
@@ -51,18 +65,21 @@ test("desktop cinematic city labels stay anchored and open journey modal", async
 
   await scrollToPinnedProgress(page, "city", 0.24);
   await expect(page.getByTestId("journey-hotspot-visync")).toBeVisible();
+  await expectRenderedCanvas(page, testInfo, "city");
   await attachViewportScreenshot(page, testInfo, "02-city-labels");
 
   await page.getByTestId("journey-hotspot-visync").click();
   await expect(page.getByTestId("journey-modal-visync")).toBeVisible();
-  await expect(page.getByText("Journey draft coming soon.").first()).toBeVisible();
+  await expect(page.getByText("Realtime whiteboards die from naive persistence").first()).toBeVisible();
   await attachViewportScreenshot(page, testInfo, "03-city-journey-modal");
   await page.getByTestId("journey-modal-close").click();
 
   await scrollToPinnedProgress(page, "city", 0.58);
+  await expectRenderedCanvas(page, testInfo, "city-tour");
   await attachViewportScreenshot(page, testInfo, "04-city-orbit");
 
-  await scrollToViewportProgress(page, "core", 0.32);
+  await scrollToViewportProgress(page, "core", 0.65);
+  await expectRenderedCanvas(page, testInfo, "core");
   await attachViewportScreenshot(page, testInfo, "05-core-reveal");
 });
 
@@ -78,6 +95,6 @@ test("mobile keeps the simplified journey card fallback responsive", async ({
 
   await page.getByTestId("mobile-journey-visync").click();
   await expect(page.getByTestId("journey-modal-visync")).toBeVisible();
-  await expect(page.getByText("Journey draft coming soon.").first()).toBeVisible();
+  await expect(page.getByText("Realtime whiteboards die from naive persistence").first()).toBeVisible();
   await attachViewportScreenshot(page, testInfo, "mobile-journey-modal");
 });

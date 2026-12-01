@@ -115,14 +115,6 @@ export function ProjectEngineeringModal({
             </LinkButton>
           </div>
 
-          {project.sourceNote ? (
-            <GlassCard className="border-null-amber/35 p-4">
-              <p className="font-mono text-xs text-null-amber">
-                source.note: {project.sourceNote}
-              </p>
-            </GlassCard>
-          ) : null}
-
           <div className="md:hidden flex border-b border-null-border">
             <button 
               className={cn("flex-1 py-2 text-xs font-mono uppercase tracking-widest", activeTab === "summary" ? "text-null-amber border-b-2 border-null-amber" : "text-null-muted")}

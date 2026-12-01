@@ -19,7 +19,7 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
       description="Compact previews stay readable during scroll. The deeper engineering dashboard opens only when requested."
       eyebrow="projects.indexed"
       id="projects"
-      title="Product buildings with architecture inside."
+      title="Products built with architecture inside."
     >
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (

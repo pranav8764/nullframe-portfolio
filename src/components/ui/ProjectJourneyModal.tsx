@@ -82,7 +82,7 @@ export function ProjectJourneyModal({ project, onClose }: ProjectJourneyModalPro
           <div className="grid gap-4 lg:grid-cols-[1fr_0.8fr]">
             <GlassCard className="p-5">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-null-amber">
-                verified.signals
+                project.highlights
               </p>
               <div className="mt-4 grid gap-2">
                 {project.highlights.map((highlight) => (
@@ -119,18 +119,13 @@ export function ProjectJourneyModal({ project, onClose }: ProjectJourneyModalPro
                   Live Demo <ExternalLink size={14} />
                 </LinkButton>
               </div>
-              {project.sourceNote ? (
-                <p className="mt-4 font-mono text-xs leading-5 text-null-muted">
-                  source.note: {project.sourceNote}
-                </p>
-              ) : null}
             </GlassCard>
           </div>
 
           <TerminalText
             lines={[
               `tower.selected: ${project.buildingName}`,
-              "journey.editor: awaiting_pranav_copy",
+              "journey.archive: loaded",
               "popup.status: functional"
             ]}
             caret

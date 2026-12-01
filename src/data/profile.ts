@@ -99,7 +99,7 @@ export const profile = {
   email: "pranavrajoria1@gmail.com",
   phone: "+91 8764078632",
   github: "https://github.com/pranav8764",
-  resumePath: "/resume.pdf",
+  resumePath: "/resume-classic.pdf",
   linkedin: "https://www.linkedin.com/in/pranav-singh-rajoria-05a407314/",
   leetcode: "https://leetcode.com/u/pranav8764/"
 };
@@ -197,7 +197,34 @@ export const projects: Project[] = [
       "undo.redo: synchronized"
     ],
     githubUrl: "https://github.com/pranav8764/Visync",
-    liveUrl: "https://visync.vercel.app"
+    liveUrl: "https://visync.vercel.app",
+    journey: {
+      status: "journey.archived: shipped",
+      intro:
+        "Realtime whiteboards die from naive persistence — every stroke is a row, every room is a firehose. Visync compacts the chaos into snapshots the server can actually keep up with.",
+      chapters: [
+        {
+          label: "origin",
+          title: "The persistence problem",
+          body: "Every collaborative whiteboard I had tried treated each pointer move as a database write. Boards would stall past a few users, and reloads replayed thousands of events. I wanted to prove a room could hold many simultaneous drawers without the database melting."
+        },
+        {
+          label: "build",
+          title: "Backpressure and snapshots",
+          body: "I routed events through a ConcurrentHashMap with a bounded ThreadPoolExecutor so bursts of drawing could not overwhelm PostgreSQL, and I compacted the event stream into a JSONB BoardSnapshot on a 10-second cadence. Board loads became snapshot-first, reading one row instead of replaying history."
+        },
+        {
+          label: "failure",
+          title: "Undo across rooms",
+          body: "The hard part was undo. Once strokes were batched and compacted, a naive undo broke room consistency. I synchronized undo and redo against the same room state machine so a revert always applied to a known snapshot, not stale local state."
+        },
+        {
+          label: "next",
+          title: "CRDTs and presence",
+          body: "Snapshot compaction scales reads beautifully but merge semantics are still server-authoritative. The next step is a CRDT layer for true offline collaboration, plus collaborative cursor presence so you can see who is drawing where."
+        }
+      ]
+    }
   },
   {
     id: "sentinelapi",
@@ -279,7 +306,34 @@ export const projects: Project[] = [
       "headers.hardened: csp hsts frame-options",
       "rate.limit: active"
     ],
-    githubUrl: "https://github.com/pranav8764/SentinelAPI"
+    githubUrl: "https://github.com/pranav8764/SentinelAPI",
+    journey: {
+      status: "journey.archived: shipped",
+      intro:
+        "Security tooling usually arrives after the breach. SentinelAPI flips that: scan at request time, classify the threat, stream it live, and let the rate limiter take the hit so monitoring never becomes the bottleneck.",
+      chapters: [
+        {
+          label: "origin",
+          title: "Visibility before incident",
+          body: "Most teams find an injection or auth flaw in a postmortem. I wanted a scanner that ran inline with traffic so risky requests showed up on a live dashboard the moment they happened — not during a quarterly audit."
+        },
+        {
+          label: "build",
+          title: "Middleware that does not choke",
+          body: "I built the scanner as an Express middleware chain with 40+ regex patterns across 12 attack categories, recursive NoSQL operator sanitization, and a weighted risk scorer. Socket.io streamed events live, and a multi-tier rate limiter kept auth and API routes within separate budgets."
+        },
+        {
+          label: "failure",
+          title: "Regex has a ceiling",
+          body: "Regex classification is fast and cheap, but it cannot reason about semantics. I accepted that tradeoff consciously and routed anything ambiguous into a severity bucket for deeper review rather than guessing — false negatives are a security product's quiet failure."
+        },
+        {
+          label: "next",
+          title: "Passive mode and CI gates",
+          body: "The active scanner proves the concept. Next is a passive mode that mirrors traffic without mutating it, an attack replay sandbox, and a CI step that fails a build when a new route introduces an unscanned attack surface."
+        }
+      ]
+    }
   },
   {
     id: "job-match-analyzer",
@@ -366,7 +420,34 @@ export const projects: Project[] = [
       "llm.guardrails: structured",
       "scraper.fallbacks: platform-aware"
     ],
-    githubUrl: "https://github.com/pranav8764/HireFT-Assignment"
+    githubUrl: "https://github.com/pranav8764/HireFT-Assignment",
+    journey: {
+      status: "journey.archived: shipped",
+      intro:
+        "Job matching is usually a black box. Job Match Analyzer makes the score explainable: weighted, synonym-aware, and platform-aware so the same resume gets judged honestly against Greenhouse, Lever, and Ashby postings.",
+      chapters: [
+        {
+          label: "origin",
+          title: "Why was I rejected",
+          body: "I kept applying into black boxes. No tool could tell me whether I missed on skills, experience, or wording. So I built one that decomposes the gap instead of returning a single opaque number."
+        },
+        {
+          label: "build",
+          title: "An explainable score",
+          body: "I split the match into a weighted score — skills 40%, experience 30%, education 15%, responsibilities 15% — backed by a 500+ entry synonym dictionary and fuzzy matching. Groq's Llama 3.3 70B handled targeted resume suggestions behind structured prompts and guardrails."
+        },
+        {
+          label: "failure",
+          title: "JavaScript-rendered walls",
+          body: "Greenhouse, Lever, and Ashby each render job content differently and fight scrapers. Per-platform Puppeteer parsers with fallbacks were the only thing that kept coverage usable; the generic path silently returned empty."
+        },
+        {
+          label: "next",
+          title: "Profiles and versioning",
+          body: "Right now each run is standalone. Next comes authenticated profiles, versioned resume comparison so you can see if a rewrite actually moved the score, and recruiter-style explanations instead of candidate-only ones."
+        }
+      ]
+    }
   },
   {
     id: "mindbloom",
@@ -451,60 +532,154 @@ export const projects: Project[] = [
       "xp.loop: calibrated"
     ],
     githubUrl: "https://github.com/pranav8764/MIndBloom1",
-    sourceNote: "GitHub repository is named pranav8764/MIndBloom1."
+    sourceNote: "GitHub repository is named pranav8764/MIndBloom1.",
+    journey: {
+      status: "journey.archived: shipped",
+      intro:
+        "Mental health apps fail when they feel like homework. MindBloom keeps journaling light with gamified streaks, realtime challenge rooms, and progress dashboards — engagement without trivializing the topic it serves.",
+      chapters: [
+        {
+          label: "origin",
+          title: "Engagement without shame",
+          body: "I had tried wellness apps that felt clinical and ones that felt like a game with a sticker on it. I wanted the middle: real journaling and mood tracking, wrapped in streaks and XP so people actually came back."
+        },
+        {
+          label: "build",
+          title: "Realtime keeps it social",
+          body: "A Next.js and TypeScript frontend talked to Node and Express APIs with Clerk auth and Zustand state. Socket.io challenge rooms made the accountability social, and Chart.js turned journal entries into visible mood trends over time."
+        },
+        {
+          label: "failure",
+          title: "Gamification can cheapen",
+          body: "Early on, XP felt like it was competing with the actual wellness goal. I had to rebalance achievements so they rewarded reflection and consistency rather than raw output — a streak for showing up, not for volume."
+        },
+        {
+          label: "next",
+          title: "Privacy-first encryption",
+          body: "Journal entries are intimate. The next step is local, privacy-first encryption so users own their data, plus smarter analytics that surface patterns without turning sensitive text into a leaderboard."
+        }
+      ]
+    }
   },
   {
-    id: "dentalassistant",
-    name: "DentalAssistant",
-    buildingName: "DentalAssistant Clinical AI Wing",
-    status: "verification: pending",
+    id: "opspilot",
+    name: "OpsPilot",
+    buildingName: "OpsPilot Command Spire",
+    duration: "June 2026 - July 2026",
+    status: "approval.gate: human-in-loop",
     description:
-      "Domain-specific dental assistant exploration for clinical workflows and data-driven answers.",
+      "Approval-gated AI incident-to-fix control plane that connects a repo and production logs, diagnoses incidents, verifies a bounded patch in an isolated runner, and opens a draft fix PR only after a human approves the exact diff.",
     compactDescription:
-      "Dental clinic assistant concept for workflow, reports, appointments, and database-backed assistance.",
-    techStack: ["Stack verification pending"],
+      "Agentic AI DevOps control plane with RAG-grounded RCA, sandboxed patch verification, and expiring human-in-the-loop approvals.",
+    techStack: [
+      "Go",
+      "Next.js",
+      "Python",
+      "PostgreSQL",
+      "pgvector",
+      "NATS JetStream",
+      "Clerk",
+      "Docker"
+    ],
     highlights: [
-      "Dental domain AI exploration",
-      "Assistant-style workflow",
-      "Useful candidate for future productization"
+      "Approval-gated, never autonomous",
+      "Sandboxed baseline-vs-patched verification",
+      "AES-256-GCM encrypted provider credentials"
     ],
     metrics: [
-      "stack: needs confirmation",
-      "features: needs confirmation",
-      "demo: needs confirmation"
+      "approval.gate: single-use",
+      "sandbox: no-network, non-root",
+      "secrets: AES-256-GCM"
     ],
     problem:
-      "Dental clinics need assistance flows that can connect operational data, patient-facing work, and answers without inventing medical context.",
+      "AI coding agents that can merge, deploy, or run arbitrary shell commands are unsafe in production. Small teams need incident-to-fix assistance that proposes evidence-backed patches but cannot act without an explicit, bounded human approval.",
     constraints: [
-      "Stack details are waiting for repository confirmation.",
-      "Core feature list is waiting for a verified project note.",
-      "Live/demo status is waiting for confirmation."
+      "The model must never merge, push to the default branch, deploy, roll back, or run arbitrary shell.",
+      "Fixes are limited to safe text paths; workflows, secrets, keys, and binaries are blocked.",
+      "Every external write requires an expiring, single-use approval bound to a canonical payload hash.",
+      "Provider credentials must be encrypted at rest and never returned to the browser."
     ],
     architecture:
-      "Positioned as an AI product exploration for dental clinic workflows, invoices, appointments, reports, and database-backed assistance. Implementation details are intentionally withheld until the repository content confirms them.",
+      "A Next.js operations cockpit talks to a Go API gateway that owns the Clerk auth boundary, tenant checks, rate limiting, and request correlation. Go services handle identity, workspace/project lifecycle, and GitHub/log integrations. A Python AI worker runs ingestion, embeddings, RAG, RCA, and bounded fix proposals. PostgreSQL with pgvector stores tenant-scoped durable state, vectors, workflows, approvals, and audits; NATS JetStream drives durable ingestion wakeups with database polling as the recovery path. A sandbox runner verifies patches in hardened ephemeral Docker containers.",
     systemDesign: [
-      "Data source map pending verification.",
-      "Assistant workflow pending verification.",
-      "Persistence model pending verification."
+      "Go API gateway as auth boundary and policy enforcement",
+      "Python AI worker for ingestion, embeddings, RAG, RCA, and fix proposal",
+      "Durable NATS JetStream ingestion with database recovery",
+      "PostgreSQL + pgvector tenant-scoped state",
+      "Sandboxed baseline-versus-patched patch verification",
+      "Expiring approval records bound to a payload hash"
     ],
-    failureHandling: ["Failure handling notes pending verification."],
+    coreAlgorithms: [
+      "Hybrid cited retrieval over chunked, redacted, embedded repository snapshots",
+      "Pinned-commit evidence binding so fixes target a known base SHA",
+      "Policy and secret scan over proposed diffs (path, size, file-type)",
+      "Baseline-versus-patched sandbox test comparison"
+    ],
+    persistenceStrategy: [
+      "PostgreSQL + pgvector for tenant-scoped durable state, vectors, and audit trails",
+      "Configurable 1-365 day stored-log retention (30 days default)",
+      "AES-256-GCM encryption for Vercel/Railway provider tokens"
+    ],
+    scalingApproach: [
+      "Service isolation: deterministic Go services own state, identity, and writes",
+      "Durable workflow history with explicit insufficient-context states",
+      "Low-cardinality Prometheus metrics and correlation IDs for observability"
+    ],
+    failureHandling: [
+      "Explicit insufficient-context RCA states instead of fabricated answers",
+      "Rejected or expired approvals stop and audit rather than proceed",
+      "Base SHA and original file hashes revalidated immediately before any GitHub write"
+    ],
     tradeoffs: [
-      "The product direction is promising, but unverified implementation claims would be misleading."
+      "Draft-PR-only writes are safe but mean OpsPilot cannot deploy or roll back.",
+      "Sandbox recognizes npm/pytest/go tests only; unrecognized tests leave a fix unverified.",
+      "Local embeddings are private and deterministic but lower quality than hosted ones."
     ],
-    measuredImpact: ["Measured impact pending verification."],
+    measuredImpact: [
+      "End-to-end incident-to-draft-fix pipeline with auditable approvals",
+      "Per-tenant RBAC, project limits, usage accounting, and auditable deletion",
+      "Hardened sandbox: no network, non-root UID, read-only root, dropped capabilities, bounded CPU/memory/PIDs/time/output"
+    ],
     improvements: [
-      "Confirm stack from repository or project notes",
-      "Add verified architecture details",
-      "Add verified demo status"
+      "Alert-triggered investigations and an evidence graph with parallel hypotheses",
+      "Richer telemetry adapters beyond Vercel and Railway",
+      "Bounded CI-feedback loop on existing draft fix PRs"
     ],
     logs: [
-      "repo.detected: true",
-      "dental.details: unconfirmed",
-      "hallucination.filter: active"
+      "rca.context: evidence-backed",
+      "approval.hash: bound",
+      "sandbox.run: isolated",
+      "github.write: draft-pr-only"
     ],
-    sourceNote:
-      "GitHub repository exists, but accessible README content did not confirm the dental-assistant implementation details.",
-    githubUrl: undefined
+    githubUrl: "https://github.com/pranav8764/OpsPilot",
+    sourceNote: "Verified from repository README.",
+    journey: {
+      status: "journey.archived: shipped",
+      intro:
+        "Autonomous AI coding agents are a liability in production — they can merge, deploy, and run shell. OpsPilot draws a hard line: it diagnoses from evidence, verifies a fix in a sealed sandbox, and only acts through an expiring human approval pinned to an exact diff.",
+      chapters: [
+        {
+          label: "origin",
+          title: "Agents that cannot be trusted",
+          body: "Every agentic DevOps demo I saw could push to main or run arbitrary commands. For a small team that is not a feature, it is an incident waiting to happen. I wanted the speed of an AI incident responder with the safety of a mandatory human review."
+        },
+        {
+          label: "build",
+          title: "Evidence, then a sealed box",
+          body: "A Go API gateway enforced the auth boundary, RBAC, and rate limits. A Python worker did RAG over redacted, embedded repository snapshots to produce a cited root cause and a bounded fix. Before any write, a hardened Docker sandbox ran baseline-versus-patched tests with no network and a non-root UID."
+        },
+        {
+          label: "failure",
+          title: "Approval drift",
+          body: "The subtle failure was a model proposing one diff and the system acting on another after a base SHA moved. I bound every approval to a payload hash and revalidated the base SHA and file hashes immediately before any GitHub write, so a stale approval could not survive a force push."
+        },
+        {
+          label: "next",
+          title: "Alert-triggered investigations",
+          body: "Today OpsPilot answers a question. Next it should answer an alarm: alert-triggered investigations, an evidence graph with parallel hypotheses, and a bounded CI feedback loop so an existing draft PR can self-heal when checks fail."
+        }
+      ]
+    }
   },
   {
     id: "parkintel",
@@ -595,7 +770,34 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/pranav8764/ParkIntel",
     liveUrl: "https://park-intel-blush.vercel.app",
-    sourceNote: "Verified from repository README."
+    sourceNote: "Verified from repository README.",
+    journey: {
+      status: "journey.archived: shipped",
+      intro:
+        "Illegal parking enforcement is reactive — someone complains, then a warden rolls. ParkIntel predicts hotspots from patterns and serves live inference through a Go API, so a city can dispatch before the block is gridlocked.",
+      chapters: [
+        {
+          label: "origin",
+          title: "Enforcement after the fact",
+          body: "I kept seeing blocked bus lanes and fire hydrants that were only addressed once someone complained. The data to predict the next hotspot existed; nobody was querying it forward. I wanted inference next to the API, not in a notebook."
+        },
+        {
+          label: "build",
+          title: "Inference beside the API",
+          body: "A Go REST API with Gin and GORM served predictions straight from ONNX Runtime models — LightGBM, XGBoost, and RandomForest — while a Next.js command center with Leaflet and SWR rendered the hotspots on a live map. Docker Compose tied frontend, backend, and Postgres into one reproducible stack."
+        },
+        {
+          label: "failure",
+          title: "Model binaries are heavy",
+          body: "Large ONNX binaries made Git pushes and deploys painful and risked repo bloat. Mounting model files into runtime containers at deploy time kept the repo lean and inference fast, at the cost of more runtime configuration."
+        },
+        {
+          label: "next",
+          title: "Closing the dispatch loop",
+          body: "Right now ParkIntel predicts. Next it should route: close the loop into an enforcement dispatch workflow, document model inputs in portfolio-safe language, and add verified case-study screenshots once a deployment goes live."
+        }
+      ]
+    }
   }
 ];
 
@@ -677,13 +879,13 @@ export const skillModules: SkillModule[] = [
     name: "AI Pipeline",
     status: "processing",
     tools: ["Groq", "LLM workflows", "resume scoring", "job analysis"],
-    evidence: ["Job Match Analyzer", "HireFT", "DentalAssistant"],
+    evidence: ["Job Match Analyzer", "HireFT", "OpsPilot"],
     proof: [
+      "agentic control plane",
+      "RAG-grounded RCA",
       "resume generation pipeline",
       "LLM-based suggestions",
-      "job requirement extraction",
-      "ATS compatibility scoring",
-      "domain assistant exploration"
+      "ATS compatibility scoring"
     ]
   },
   {
@@ -798,9 +1000,10 @@ export const githubRepos: GitHubRepo[] = [
     signal: "wellness product detected"
   },
   {
-    name: "DentalAssistant",
-    repo: "pranav8764/DentalAssistant",
-    signal: "private or unconfirmed details"
+    name: "OpsPilot",
+    repo: "pranav8764/OpsPilot",
+    url: "https://github.com/pranav8764/OpsPilot",
+    signal: "agentic devops control plane detected"
   },
   {
     name: "ParkIntel",
@@ -835,8 +1038,8 @@ export const technicalSkills = {
     "Puppeteer",
     "PDFBox"
   ],
-  cloudAndData: ["PostgreSQL", "MongoDB", "Redis", "AWS S3", "AWS SQS"],
-  tools: ["Git", "GitHub", "Linux", "Postman"],
+  cloudAndData: ["PostgreSQL", "pgvector", "MongoDB", "Redis", "AWS S3", "AWS SQS", "NATS JetStream"],
+  tools: ["Git", "GitHub", "Linux", "Postman", "Docker"],
   concepts: [
     "REST API Design",
     "Authentication (JWT)",
@@ -845,6 +1048,7 @@ export const technicalSkills = {
     "Concurrent Processing",
     "LLM/AI Integration",
     "Security Testing",
+    "RAG & Vector Search",
     "OOP & DSA"
   ]
 };

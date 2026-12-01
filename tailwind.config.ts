@@ -20,10 +20,9 @@ const config: Config = {
         }
       },
       fontFamily: {
-        sans: ["Inter", "Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: [
-          "JetBrains Mono",
-          "IBM Plex Mono",
+          "var(--font-mono)",
           "SFMono-Regular",
           "ui-monospace",
           "monospace"

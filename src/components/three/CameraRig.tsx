@@ -22,9 +22,10 @@ function easeInOut(value: number) {
 }
 
 export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
-  useFrame(({ camera }) => {
+  useFrame(({ camera, invalidate }, delta) => {
+    const smoothing = 1 - Math.exp(-8 * delta);
     if (reducedMotion) {
-      camera.position.lerp(nextPosition.set(1.35, 3.2, 10.5), 0.05);
+      camera.position.lerp(nextPosition.set(1.35, 3.2, 10.5), smoothing);
       camera.lookAt(target.set(1.35, 1.1, 0));
       return;
     }
@@ -50,7 +51,7 @@ export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
 
     // Wide view (before the tour)
     const wideTarget = new Vector3(1.35, 1.1, 0);
-    const wideCamera = new Vector3(1.35, 4.5, 11.6);
+    const wideCamera = new Vector3(1.35, 7.8, 16.6);
 
     // Get current building views
     const getBuildingView = (index: number) => {
@@ -62,7 +63,7 @@ export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
       return {
         target: new Vector3(worldX, worldY, worldZ),
         // Position camera to the bottom-left/front to see the building and its label
-        camera: new Vector3(worldX - 3.2, 3.0, worldZ + 4.8)
+        camera: new Vector3(worldX - 4.0, 5.4, worldZ + 8.2)
       };
     };
 
@@ -81,8 +82,8 @@ export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
     const currentCamera = wideCamera.clone().lerp(tourCamera, tourBlend);
 
     // Apply enter/core phases (pushing into the core at the end)
-    const coreTarget = new Vector3(1.35 + 0.32 + 0.18, 0.9 + 0.76 + 0.78, 0);
-    const coreCamera = new Vector3(1.35, 3.65 - 1.35 + 1.1, (1 - city) * 1.6 - 4.85 + 1.45);
+    const coreTarget = new Vector3(1.35, 1.5, 0);
+    const coreCamera = new Vector3(1.35 + core * 0.5, 4.0, 8.5);
 
     const finalTarget = currentTarget.lerp(coreTarget, enter);
     const finalCamera = currentCamera.lerp(coreCamera, enter);
@@ -94,8 +95,11 @@ export function CameraRig({ progress, reducedMotion }: CameraRigProps) {
       finalCamera.z
     );
 
-    camera.position.lerp(nextPosition, 0.048);
-    camera.lookAt(target.lerp(finalTarget, 0.048));
+    if (camera.position.distanceToSquared(nextPosition) > 0.00001 || target.distanceToSquared(finalTarget) > 0.00001) {
+      invalidate();
+    }
+    camera.position.lerp(nextPosition, smoothing);
+    camera.lookAt(target.lerp(finalTarget, smoothing));
   });
 
   return null;

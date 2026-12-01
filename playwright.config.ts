@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const port = process.env.PORTFOLIO_TEST_PORT ?? "3100";
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./tests",
   outputDir: "test-results",
@@ -8,13 +11,14 @@ export default defineConfig({
     timeout: 10_000
   },
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1",
+    command: `npm run dev -- --hostname 127.0.0.1 --port ${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    url: "http://127.0.0.1:3000"
+    url: baseURL
   },
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL,
+    channel: process.env.PLAYWRIGHT_CHANNEL,
     trace: "retain-on-failure"
   },
   projects: [
