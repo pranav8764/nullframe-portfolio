@@ -15,12 +15,12 @@ import { ExperienceModule } from "@/components/sections/ExperienceModule";
 import { GitHubConsole } from "@/components/sections/GitHubConsole";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { LeadershipModule } from "@/components/sections/LeadershipModule";
-import { MissionSection } from "@/components/sections/MissionSection";
 import { ProductCitySection } from "@/components/sections/ProductCitySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ResumeCard } from "@/components/sections/ResumeCard";
 import { SkillsDashboard } from "@/components/sections/SkillsDashboard";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import type { Contributions } from "@/lib/github";
 import { useSceneProgress } from "@/hooks/useScrollProgress";
 
 const SceneCanvas = dynamic(
@@ -37,7 +37,7 @@ const SceneCanvas = dynamic(
   }
 );
 
-export function PortfolioExperience() {
+export function PortfolioExperience({ contributions }: { contributions: Contributions | null }) {
   const progress = useSceneProgress();
   const reducedMotion = useReducedMotion();
   const [bootVisible, setBootVisible] = useState(true);
@@ -87,7 +87,7 @@ export function PortfolioExperience() {
   }, [reducedMotion]);
 
   const inspectSystems = useCallback(() => {
-    document.getElementById("systems")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("city")?.scrollIntoView({ behavior: "smooth" });
   }, []);
 
   return (
@@ -119,9 +119,8 @@ export function PortfolioExperience() {
       </div>
       <main className="relative z-10 pb-16">
         <HeroSection onInspect={inspectSystems} />
-        <MissionSection />
         <ProductCitySection onOpenProject={setSelectedJourneyProject} />
-        <SkillsDashboard />
+        <SkillsDashboard contributions={contributions} />
         <ExperienceModule />
         <ProjectsSection onOpenProject={setSelectedProject} />
         <EducationModule />

@@ -39,13 +39,10 @@ export type ProjectJourney = {
   }>;
 };
 
-export type SkillModule = {
-  id: string;
+export type SkillGroup = {
   name: string;
-  status: string;
-  tools: string[];
-  evidence: string[];
-  proof: string[];
+  skills: string[];
+  usedIn?: string[];
 };
 
 export type Experience = {
@@ -90,11 +87,8 @@ export const profile = {
   name: "Pranav Singh Rajoria",
   worldName: "NullFrame Systems",
   heroLine: "I replace chaos with architecture. Occasionally, it even scales.",
-  mission:
-    "I prefer systems over noise, architecture over chaos, and logs over opinions.",
   identity:
     "Backend-focused engineer building scalable systems, realtime infrastructure, AI workflows, and security platforms.",
-  focus: "Backend. AI. Realtime. Security.",
   email: "pranav.devvv@gmail.com",
   phone: "+91 8764078632",
   github: "https://github.com/pranav8764",
@@ -698,101 +692,36 @@ export const experiences: Experience[] = [
 }
 ];
 
-export const skillModules: SkillModule[] = [
+// Groups and skills mirror the "Technical Skills" block of the résumé.
+export const skillGroups: SkillGroup[] = [
   {
-    id: "backend",
-    name: "Backend Core",
-    status: "online",
-    tools: ["Java", "Spring Boot", "Go", "Node.js", "Express.js"],
-    evidence: ["Visync", "HireFT", "SentinelAPI", "Job Match Analyzer"],
-    proof: [
-      "REST APIs",
-      "WebSocket routing",
-      "worker-pool pipelines",
-      "database-backed systems",
-      "queue-based workflows",
-      "auth/profile APIs",
-      "caching and role resolution"
-    ]
+    name: "Languages",
+    skills: ["Go", "Java", "Python", "C++", "SQL", "TypeScript", "JavaScript"],
+    usedIn: ["HireFT", "OpsPilot", "SmileCloud"]
   },
   {
-    id: "realtime",
-    name: "Realtime Layer",
-    status: "stable",
-    tools: ["WebSockets", "SockJS", "Socket.io", "ConcurrentHashMap dispatch"],
-    evidence: ["Visync", "SentinelAPI", "MindBloom"],
-    proof: [
-      "realtime drawing sync",
-      "realtime traffic monitoring",
-      "realtime rooms",
-      "reconnection handling",
-      "session cleanup"
-    ]
+    name: "CS Fundamentals",
+    skills: ["Data Structures & Algorithms", "Computer Networks", "Operating Systems", "Concurrency", "DBMS", "Distributed Systems"]
   },
   {
-    id: "ai",
-    name: "AI Pipeline",
-    status: "processing",
-    tools: ["Groq", "LLM workflows", "resume scoring", "job analysis"],
-    evidence: ["Job Match Analyzer", "HireFT", "DentalAssistant"],
-    proof: [
-      "resume generation pipeline",
-      "LLM-based suggestions",
-      "job requirement extraction",
-      "ATS compatibility scoring",
-      "domain assistant exploration"
-    ]
+    name: "Systems & Security",
+    skills: ["REST", "gRPC", "WebSockets", "NATS JetStream", "JWT", "RBAC", "Postgres", "Docker sandboxing"],
+    usedIn: ["OpsPilot", "Visync", "CareerSchools"]
   },
   {
-    id: "security",
-    name: "Security Layer",
-    status: "armed",
-    tools: ["JWT", "API security testing", "threat patterns", "rate limiting"],
-    evidence: ["SentinelAPI"],
-    proof: [
-      "vulnerability scanner",
-      "12 attack categories",
-      "NoSQL sanitization",
-      "security headers",
-      "OWASP/CWE reports",
-      "realtime monitoring"
-    ]
+    name: "Backend & Data",
+    skills: ["Spring Boot", "NestJS", "FastAPI", "Node.js", "PostgreSQL", "Prisma", "Redis", "MongoDB", "pgvector"],
+    usedIn: ["CareerSchools", "Visync", "SentinelAPI"]
   },
   {
-    id: "data",
-    name: "Data Layer",
-    status: "indexed",
-    tools: ["PostgreSQL", "MongoDB", "Redis", "JSONB snapshots", "Caffeine caching"],
-    evidence: ["Visync", "HireFT", "SentinelAPI", "Job Match Analyzer"],
-    proof: [
-      "deduplication",
-      "snapshot compaction",
-      "MongoDB config",
-      "analysis history",
-      "role resolution cache"
-    ]
+    name: "Cloud & Tooling",
+    skills: ["Docker", "AWS S3/SQS", "MinIO", "GitHub Actions", "Linux", "Jest"],
+    usedIn: ["HireFT", "OpsPilot", "CareerSchools"]
   },
   {
-    id: "cloud",
-    name: "Cloud Layer",
-    status: "connected",
-    tools: ["AWS S3", "AWS SQS"],
-    evidence: ["HireFT"],
-    proof: ["S3 storage", "presigned uploads", "SQS-driven enrichment queues"]
-  },
-  {
-    id: "product",
-    name: "Product Layer",
-    status: "shipping",
-    tools: ["Next.js", "React.js", "Konva.js", "product dashboards"],
-    evidence: ["Visync", "Job Match Analyzer", "MindBloom", "ParkIntel"],
-    proof: [
-      "product-focused UIs",
-      "dashboards",
-      "realtime collaboration",
-      "gamified workflows",
-      "AI analysis workflows"
-    ]
+    name: "AI/ML",
+    skills: ["Transformers", "RAG", "MLX", "ONNX"],
+    usedIn: ["SmileCloud"]
   }
 ];
 
@@ -887,33 +816,6 @@ export const githubRepos: GitHubRepo[] = [
     signal: "AI assignment repository detected"
   }
 ];
-
-export const technicalSkills = {
-  languages: ["Go", "Java", "Python", "JavaScript", "TypeScript", "C", "C++", "Kotlin", "SQL"],
-  frameworks: [
-    "Spring Boot",
-    "React.js",
-    "Next.js",
-    "Node.js",
-    "Express.js",
-    "Socket.io",
-    "Konva.js",
-    "Puppeteer",
-    "PDFBox"
-  ],
-  cloudAndData: ["PostgreSQL", "MongoDB", "Redis", "AWS S3", "AWS SQS"],
-  tools: ["Git", "GitHub", "Linux", "Postman"],
-  concepts: [
-    "REST API Design",
-    "Authentication (JWT)",
-    "Database Modeling",
-    "WebSockets",
-    "Concurrent Processing",
-    "LLM/AI Integration",
-    "Security Testing",
-    "OOP & DSA"
-  ]
-};
 
 export const systemMessages = [
   "optimism.detected",

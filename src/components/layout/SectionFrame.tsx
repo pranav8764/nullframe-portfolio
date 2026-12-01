@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 type SectionFrameProps = HTMLAttributes<HTMLElement> & {
   eyebrow: string;
-  title?: string;
+  title: string;
   description?: string;
   children: React.ReactNode;
 };
@@ -28,11 +28,9 @@ export function SectionFrame({
         <p className="font-mono text-xs uppercase tracking-[0.24em] text-null-amber">
           {eyebrow}
         </p>
-        {title ? (
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-null-text sm:text-5xl">
-            {title}
-          </h2>
-        ) : null}
+        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-null-text sm:text-5xl">
+          {title}
+        </h2>
         {description ? (
           <p className="mt-4 text-base leading-7 text-null-muted sm:text-lg">
             {description}
