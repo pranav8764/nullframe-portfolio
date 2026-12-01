@@ -89,7 +89,6 @@ export type GitHubRepo = {
 export const profile = {
   name: "Pranav Singh Rajoria",
   worldName: "NullFrame Systems",
-  tagline: "Products built from architecture, not optimism.",
   heroLine: "I replace chaos with architecture. Occasionally, it even scales.",
   mission:
     "I prefer systems over noise, architecture over chaos, and logs over opinions.",
@@ -601,7 +600,7 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-  company: "Edvora",
+  company: "CareerSchools",
   role: "Software Engineering Intern (Backend)",
   location: "Remote",
   duration: "August 2026 - Present",

@@ -9,7 +9,6 @@ export function MissionSection() {
       description="The portfolio is modeled as a product lab: each project is a system module, each metric is a signal, and every unknown stays clearly marked."
       eyebrow="mission.control"
       id="systems"
-      title={profile.tagline}
     >
       <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
         <GlassCard className="p-6" data-animate>
